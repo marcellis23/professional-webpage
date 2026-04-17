@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ronald Williams | Real Estate Strategy &amp; Representation</title>
+    <meta
+        name="description"
+        content="A professional real estate website focused on market insight, client strategy, thoughtful representation, and trusted guidance."
+    >
+    <style>
+        :root {
+            --bg: #f5f0e8;
+            --surface: rgba(255, 255, 255, 0.72);
+            --surface-strong: #fffdf9;
+            --ink: #142331;
+            --muted: #56616f;
+            --accent: #9f7a49;
+            --accent-deep: #74562d;
+            --line: rgba(20, 35, 49, 0.12);
+            --shadow: 0 24px 60px rgba(20, 35, 49, 0.08);
+            --shadow-hover: 0 32px 72px rgba(20, 35, 49, 0.14);
+            --radius-xl: 28px;
+            --radius-lg: 20px;
+            --max-width: 1180px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+            color: var(--ink);
+            background:
+                radial-gradient(circle at top left, rgba(159, 122, 73, 0.18), transparent 34%),
+                radial-gradient(circle at right center, rgba(20, 35, 49, 0.08), transparent 32%),
+                linear-gradient(180deg, #f8f4ed 0%, #f0e6d9 46%, #f7f2eb 100%);
+            line-height: 1.6;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            border-radius: var(--radius-lg);
+        }
+
+        .page-shell {
+            width: min(calc(100% - 2rem), var(--max-width));
+            margin: 0 auto;
+        }
+
+        /* --- Header & Navigation --- */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            background: rgba(248, 244, 237, 0.85);
+            border-bottom: 1px solid rgba(20, 35, 49, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 1rem 0;
+        }
+
+        .brand {
+            display: flex;
+            flex-direction: column;
+            gap: 0.15rem;
+            z-index: 60;
+        }
+
+        .brand-mark {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.35rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .brand-copy {
+            color: var(--muted);
+            font-size: 0.82rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:not(.button) {
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        .nav-links a:not(.button):hover,
+        .nav-links a:not(.button):focus-visible {
+            color: var(--accent-deep);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+            z-index: 60;
+            color: var(--ink);
+        }
+
+        /* --- Buttons --- */
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.55rem;
+            min-height: 48px;
+            padding: 0.85rem 1.5rem;
+            border-radius: 999px;
+            border: 1px solid transparent;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+            font-size: 0.95rem;
+        }
+
+        .button:hover,
+        .button:focus-visible {
+            transform: translateY(-2px);
+        }
+
+        .button-primary {
+            background: linear-gradient(135deg, var(--accent) 0%, #c7a36d 100%);
+            color: #fff;
+            box-shadow: 0 8px 24px rgba(159, 122, 73, 0.3);
+        }
+        
+        .button-primary:hover {
+            box-shadow: 0 12px 32px rgba(159, 122, 73, 0.4);
+        }
+
+        .button-secondary {
+            border-color: var(--line);
+            background: rgba(255, 255, 255, 0.6);
+            color: var(--ink);
+        }
+        
+        .button-secondary:hover {
+            background: #fff;
+            border-color: var(--accent);
+        }
+
+        /* --- Forms --- */
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.4rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--ink);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            border-radius: 12px;
+            border: 1px solid var(--line);
+            background: rgba(255, 255, 255, 0.8);
+            font-family: inherit;
+            font-size: 1rem;
+            color: var(--ink);
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(159, 122, 73, 0.15);
+            background: #fff;
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .input-group .form-control {
+            border-radius: 999px;
+        }
+
+        /* --- Layout & Typography --- */
+        .hero {
+            padding: 5rem 0 4rem;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .hero-copy,
+        .hero-card,
+        .section-card,
+        .quote-card,
+        .contact-card,
+        .valuation-card,
+        .newsletter-card {
+            background: var(--surface);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .interactive-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .hero-copy {
+            padding: 3.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-copy::after {
+            content: "";
+            position: absolute;
+            inset: auto -60px -120px auto;
+            width: 240px;
+            height: 240px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(159, 122, 73, 0.18), transparent 70%);
+            z-index: -1;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            padding: 0.4rem 1rem;
+            border-radius: 999px;
+            background: rgba(159, 122, 73, 0.1);
+            color: var(--accent-deep);
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        h1, h2, h3 {
+            margin: 0;
+            font-family: Georgia, "Times New Roman", serif;
+            font-weight: 700;
+            line-height: 1.15;
+            color: var(--ink);
+        }
+
+        h1 {
+            margin-top: 1.2rem;
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+        }
+
+        .hero-copy p {
+            max-width: 62ch;
+            margin: 1.5rem 0 0;
+            color: var(--muted);
+            font-size: 1.1rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 2.5rem;
+        }
+
+        .hero-metrics {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.5rem;
+            margin-top: 3.5rem;
+        }
+
+        .metric {
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--line);
+        }
+
+        .metric strong {
+            display: block;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.8rem;
+            margin-bottom: 0.4rem;
+            color: var(--accent-deep);
+        }
+
+        .metric span {
+            color: var(--muted);
+            font-size: 0.92rem;
+            line-height: 1.4;
+            display: block;
+        }
+
+        .hero-image-wrapper {
+            position: relative;
+            height: 100%;
+            min-height: 600px;
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .hero-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            inset: 0;
+        }
+
+        .hero-image-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 2rem;
+            background: linear-gradient(to top, rgba(20, 35, 49, 0.9) 0%, rgba(20, 35, 49, 0) 100%);
+            color: #fff;
+        }
+
+        .hero-image-overlay p {
+            margin: 0;
+            font-size: 1.1rem;
+            font-weight: 500;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        main section {
+            padding: 4rem 0;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            gap: 2rem;
+            align-items: end;
+            margin-bottom: 2.5rem;
+        }
+        
+        .section-heading h2 {
+            font-size: 2.5rem;
+            margin-top: 0.5rem;
+            max-width: 20ch;
+        }
+
+        .section-heading p {
+            margin: 0;
+            color: var(--muted);
+            max-width: 50ch;
+            font-size: 1.1rem;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 2rem;
+        }
+
+        .section-card {
+            padding: 2.5rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .section-card img {
+            margin-bottom: 2rem;
+            border-radius: 16px;
+            aspect-ratio: 16/9;
+            object-fit: cover;
+        }
+
+        .section-card p {
+            margin: 1rem 0 0;
+            color: var(--muted);
+        }
+
+        .strategy-grid,
+        .valuation-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.5rem;
+        }
+
+        .valuation-card,
+        .newsletter-card,
+        .contact-card,
+        .quote-card {
+            padding: 2.5rem;
+        }
+
+        .valuation-card h3,
+        .newsletter-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .label {
+            display: inline-block;
+            margin-bottom: 1rem;
+            font-size: 0.8rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--accent-deep);
+            font-weight: 700;
+        }
+
+        .card-list {
+            margin: 1.5rem 0 0;
+            padding: 0;
+            list-style: none;
+            display: grid;
+            gap: 1rem;
+            color: var(--muted);
+        }
+
+        .card-list li {
+            padding-top: 1rem;
+            border-top: 1px solid var(--line);
+            position: relative;
+            padding-left: 1.5rem;
+        }
+        
+        .card-list li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+        }
+
+        .quote-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 3rem;
+        }
+
+        blockquote {
+            margin: 0;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(1.8rem, 2.5vw, 2.4rem);
+            line-height: 1.3;
+            color: var(--ink);
+            position: relative;
+        }
+        
+        blockquote::before {
+            content: '"';
+            font-size: 5rem;
+            color: rgba(159, 122, 73, 0.2);
+            position: absolute;
+            top: -2rem;
+            left: -1rem;
+            font-family: Georgia, serif;
+            z-index: -1;
+        }
+
+        .quote-card p,
+        .contact-card p,
+        .valuation-card p,
+        .newsletter-card p {
+            color: var(--muted);
+        }
+
+        .contact-info-wrap {
+            margin-bottom: 2rem;
+        }
+
+        .contact-lines {
+            display: grid;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .contact-line {
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--line);
+        }
+
+        .contact-line span {
+            display: block;
+            color: var(--muted);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.2rem;
+        }
+
+        .contact-line strong {
+            font-size: 1.1rem;
+            color: var(--ink);
+        }
+
+        /* --- Footer --- */
+        .footer {
+            background: var(--ink);
+            color: #fff;
+            padding: 4rem 0 2rem;
+            margin-top: 4rem;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-brand h4 {
+            font-family: Georgia, serif;
+            font-size: 1.5rem;
+            margin: 0 0 0.5rem;
+        }
+        
+        .footer-brand p {
+            color: rgba(255,255,255,0.6);
+            max-width: 30ch;
+        }
+        
+        .footer h5 {
+            color: #fff;
+            font-size: 1rem;
+            margin: 0 0 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+        
+        .footer ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+        
+        .footer ul a {
+            color: rgba(255,255,255,0.6);
+            transition: color 0.2s;
+        }
+        
+        .footer ul a:hover {
+            color: #fff;
+        }
+        
+        .footer-bottom {
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: rgba(255,255,255,0.5);
+            font-size: 0.85rem;
+        }
+
+        /* --- Animations --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 800ms cubic-bezier(0.16, 1, 0.3, 1), transform 800ms cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Staggered delays for grids */
+        .strategy-grid .reveal:nth-child(2),
+        .valuation-grid .reveal:nth-child(2) { transition-delay: 100ms; }
+        .strategy-grid .reveal:nth-child(3),
+        .valuation-grid .reveal:nth-child(3) { transition-delay: 200ms; }
+
+        /* --- Media Queries --- */
+        @media (max-width: 980px) {
+            .hero-grid,
+            .two-column,
+            .strategy-grid,
+            .valuation-grid,
+            .quote-grid,
+            .contact-grid,
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-image-wrapper {
+                min-height: 400px;
+            }
+
+            .hero-copy {
+                padding: 2.5rem;
+            }
+
+            .section-heading {
+                align-items: start;
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--surface-strong);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1.5rem;
+                box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+                border-bottom: 1px solid var(--line);
+                clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+                transition: clip-path 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            }
+            
+            .nav-links.is-open {
+                clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+            }
+            
+            .nav-links .button {
+                width: 100%;
+            }
+
+            .hero {
+                padding-top: 2rem;
+            }
+
+            .hero-metrics {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            h1 {
+                font-size: 2.4rem;
+            }
+
+            .hero-copy,
+            .section-card,
+            .quote-card,
+            .contact-card,
+            .valuation-card,
+            .newsletter-card {
+                border-radius: 20px;
+                padding: 1.5rem;
+            }
+            
+            .footer-bottom {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header" id="header">
+        <div class="page-shell nav">
+            <div class="brand">
+                <a class="brand-mark" href="#top">Ronald Williams</a>
+                <span class="brand-copy">Real Estate Advisor</span>
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobile-toggle" aria-label="Toggle Menu">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+
+            <nav class="nav-links" id="nav-links" aria-label="Primary">
+                <a href="#about">About</a>
+                <a href="#philosophy">Philosophy</a>
+                <a href="#strategy">Strategy</a>
+                <a href="#valuations">Valuations</a>
+                <a class="button button-primary" href="#contact">Book a Consultation</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="top">
+        <section class="hero">
+            <div class="page-shell hero-grid">
+                <article class="hero-copy reveal">
+                    <span class="eyebrow">Strategic Representation</span>
+                    <h1>Guidance rooted in clarity, trust, and timing.</h1>
+                    <p>
+                        I help buyers, sellers, and investors make confident real estate decisions. Every client deserves more than a transaction—they deserve a clear plan, honest perspective, and a relentless advocate.
+                    </p>
+                    <div class="hero-actions">
+                        <a class="button button-primary" href="#contact">Start the Conversation</a>
+                        <a class="button button-secondary" href="#philosophy">Our Philosophy</a>
+                    </div>
+                    <div class="hero-metrics" aria-label="Highlights">
+                        <div class="metric">
+                            <strong>Client-First</strong>
+                            <span>Advice built around your goals, never pressure.</span>
+                        </div>
+                        <div class="metric">
+                            <strong>Data-Led</strong>
+                            <span>Valuations backed by real market signals.</span>
+                        </div>
+                        <div class="metric">
+                            <strong>Trusted</strong>
+                            <span>Long-term relationships over one-time wins.</span>
+                        </div>
+                    </div>
+                </article>
+
+                <aside class="hero-image-wrapper reveal">
+                    <!-- High quality placeholder image - replace with actual headshot or property image -->
+                    <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80" alt="Elegant modern home exterior" />
+                    <div class="hero-image-overlay">
+                        <p>A calm, organized process from first call to closing.</p>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <section id="about">
+            <div class="page-shell">
+                <div class="section-heading reveal">
+                    <div>
+                        <span class="label">About Me</span>
+                        <h2>Professional representation with a personal standard.</h2>
+                    </div>
+                    <p>
+                        In real estate, clients respond to credibility, preparation, and a sense that their goals are fully understood. My approach is designed to eliminate the guesswork.
+                    </p>
+                </div>
+                <div class="two-column">
+                    <article class="section-card interactive-card reveal">
+                        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80" alt="Interior living room">
+                        <h3>Who I serve</h3>
+                        <p>
+                            I work with clients who want thoughtful guidance through major housing and investment decisions. That includes first-time buyers, move-up sellers, investors, and families navigating change.
+                        </p>
+                        <p>
+                            My job is to create order in a process that can otherwise feel rushed, emotional, or unclear.
+                        </p>
+                    </article>
+                    <article class="section-card interactive-card reveal">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80" alt="Professional meeting">
+                        <h3>How I show up</h3>
+                        <p>
+                            I believe professionalism is visible in the details: responsiveness, preparation, local insight, and the ability to explain what matters without making things more complicated.
+                        </p>
+                        <p>
+                            Clients should feel informed, protected, and respected at every step of their journey.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="philosophy">
+            <div class="page-shell">
+                <div class="section-heading reveal">
+                    <div>
+                        <span class="label">Philosophy</span>
+                        <h2>Real estate is about fit, leverage, and timing.</h2>
+                    </div>
+                    <p>
+                        A strong client relationship begins with a consistent framework. These core principles shape how I advise, negotiate, and represent your best interests.
+                    </p>
+                </div>
+                <div class="strategy-grid">
+                    <article class="section-card interactive-card reveal">
+                        <h3>Clarity over pressure</h3>
+                        <p>
+                            I do not believe in pushing clients toward fast decisions just to create activity. Better outcomes come from clear thinking, robust data, and well-defined options.
+                        </p>
+                    </article>
+                    <article class="section-card interactive-card reveal">
+                        <h3>Value before volume</h3>
+                        <p>
+                            A smaller number of meaningful, well-executed moves is infinitely better than a high-volume approach that treats clients like mere transactions on a whiteboard.
+                        </p>
+                    </article>
+                    <article class="section-card interactive-card reveal">
+                        <h3>Trust is the strategy</h3>
+                        <p>
+                            The strongest referrals and long-term relationships come from consistency, radical honesty, and delivering results clients can explain to others with absolute confidence.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="valuations">
+            <div class="page-shell">
+                <div class="section-heading reveal">
+                    <div>
+                        <span class="label">Expertise</span>
+                        <h2>Market analysis that supports better decisions.</h2>
+                    </div>
+                    <p>
+                        Thorough valuation work is the foundation of my practice. It provides the discipline behind my recommendations and gives you total transparency into the market's reality.
+                    </p>
+                </div>
+                <div class="valuation-grid">
+                    <article class="valuation-card interactive-card reveal">
+                        <h3>Seller Pricing Review</h3>
+                        <p>
+                            A structured look at condition, comparable sales, buyer behavior, and positioning strategy to help sellers enter the market with confidence.
+                        </p>
+                        <ul class="card-list">
+                            <li>Comparable property analysis</li>
+                            <li>Pricing band recommendations</li>
+                            <li>Positioning notes before launch</li>
+                        </ul>
+                    </article>
+                    <article class="valuation-card interactive-card reveal">
+                        <h3>Buyer Opportunity Scan</h3>
+                        <p>
+                            For clients evaluating whether a listing is properly priced, overexposed, or worth a stronger offer based on timing and neighborhood momentum.
+                        </p>
+                        <ul class="card-list">
+                            <li>Neighborhood trend review</li>
+                            <li>Listing-to-value comparison</li>
+                            <li>Tactical offer strategy</li>
+                        </ul>
+                    </article>
+                    <article class="valuation-card interactive-card reveal">
+                        <h3>Investor Lens</h3>
+                        <p>
+                            A practical framework for identifying upside, constraints, and exit logic so investors can allocate capital with more discipline and less guesswork.
+                        </p>
+                        <ul class="card-list">
+                            <li>Income and risk framing</li>
+                            <li>Repositioning potential</li>
+                            <li>Decision-ready summaries</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="newsletter">
+            <div class="page-shell quote-grid">
+                <article class="quote-card reveal">
+                    <span class="label">Perspective</span>
+                    <blockquote>
+                        "Clients do not just need access to listings. They need context, conviction, and a strategy that fits the life they are building."
+                    </blockquote>
+                </article>
+                <article class="newsletter-card reveal">
+                    <span class="label">Market Insights</span>
+                    <h3>Stay connected to the market.</h3>
+                    <p>
+                        Join my private newsletter for concise commentary on pricing, inventory, buyer behavior, and exclusive local opportunities delivered straight to your inbox.
+                    </p>
+                    <form class="input-group" onsubmit="event.preventDefault(); alert('Newsletter subscription functionality would be connected here.');">
+                        <input type="email" class="form-control" placeholder="Email address" required aria-label="Email address for newsletter">
+                        <button type="submit" class="button button-primary">Subscribe</button>
+                    </form>
+                </article>
+            </div>
+        </section>
+
+        <section id="contact">
+            <div class="page-shell contact-grid">
+                <article class="contact-card reveal">
+                    <div class="contact-info-wrap">
+                        <span class="label">Next Step</span>
+                        <h2>Let's talk about your goals and build the right plan.</h2>
+                        <p>
+                            Whether you are preparing to buy, sell, invest, or simply want to understand your options, our first conversation is designed to be highly useful and completely confidential.
+                        </p>
+                    </div>
+                    
+                    <div class="contact-lines">
+                        <div class="contact-line">
+                            <span>Email</span>
+                            <strong>ronald@williamsadvisory.com</strong>
+                        </div>
+                        <div class="contact-line">
+                            <span>Phone</span>
+                            <strong>(555) 555-0123</strong>
+                        </div>
+                        <div class="contact-line">
+                            <span>Office</span>
+                            <strong>100 Market Street, Suite 400<br>San Francisco, CA 94105</strong>
+                        </div>
+                    </div>
+                </article>
+                
+                <article class="section-card reveal">
+                    <span class="label">Reach Out</span>
+                    <h3>Request a Consultation</h3>
+                    <p style="margin-bottom: 2rem;">Fill out the form below, and I will be in touch within 24 hours to schedule a confidential discussion.</p>
+                    
+                    <form onsubmit="event.preventDefault(); alert('Form submission would be connected to your backend here.');">
+                        <div class="two-column" style="gap: 1rem;">
+                            <div class="form-group">
+                                <label for="firstName">First Name</label>
+                                <input type="text" id="firstName" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName">Last Name</label>
+                                <input type="text" id="lastName" class="form-control" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="interest">Primary Interest</label>
+                            <select id="interest" class="form-control" required>
+                                <option value="" disabled selected>Select an option...</option>
+                                <option value="buying">Buying a Property</option>
+                                <option value="selling">Selling a Property</option>
+                                <option value="investing">Real Estate Investment</option>
+                                <option value="valuation">Property Valuation</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">How can I help?</label>
+                            <textarea id="message" class="form-control" placeholder="Briefly describe your goals or timeline..." required></textarea>
+                        </div>
+                        <button type="submit" class="button button-primary" style="width: 100%; margin-top: 1rem;">Send Message</button>
+                    </form>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="page-shell">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h4>Ronald Williams</h4>
+                    <p>Real Estate Advisory built around trust, strategy, and exceptional client care. Serving discerning clients with discretion and precision.</p>
+                </div>
+                <div>
+                    <h5>Quick Links</h5>
+                    <ul>
+                        <li><a href="#about">About Ronald</a></li>
+                        <li><a href="#philosophy">Core Philosophy</a></li>
+                        <li><a href="#valuations">Valuation Services</a></li>
+                        <li><a href="#contact">Book Consultation</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5>Connect</h5>
+                    <ul>
+                        <li><a href="#">LinkedIn</a></li>
+                        <li><a href="#">Instagram</a></li>
+                        <li><a href="#">Zillow Profile</a></li>
+                        <li><a href="#">Client Portal</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 Ronald Williams Real Estate. All rights reserved.</span>
+                <span>Equal Housing Opportunity</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll Reveal Animation
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("is-visible");
+                    // Optional: Stop observing once revealed
+                    // observer.unobserve(entry.target); 
+                }
+            });
+        }, { threshold: 0.12, rootMargin: "0px 0px -50px 0px" });
+
+        document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
+
+        // Mobile Menu Toggle
+        const mobileToggle = document.getElementById('mobile-toggle');
+        const navLinks = document.getElementById('nav-links');
+        
+        mobileToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('is-open');
+        });
+
+        // Close mobile menu when clicking a link
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('is-open');
+            });
+        });
+
+        // Header scroll effect
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.style.background = 'rgba(248, 244, 237, 0.95)';
+                header.style.boxShadow = '0 4px 20px rgba(0,0,0,0.05)';
+            } else {
+                header.style.background = 'rgba(248, 244, 237, 0.85)';
+                header.style.boxShadow = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
